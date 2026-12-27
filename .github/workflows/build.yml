@@ -9,13 +9,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Pull Buildozer image
+        run: docker pull kivy/buildozer:stable
+
       - name: Build with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
+        uses: ArtemSBulgakov/buildozer-action@v1.2.0
         id: buildozer
         with:
           command: buildozer android debug
           workdir: .
           buildozer_version: stable
+          image: kivy/buildozer:stable
+          pull_image: false
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
